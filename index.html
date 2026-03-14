@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>谭洋 | AIGC 视觉设计师与空间架构师</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chosen Palette: Warm Neutrals with Tech Accent (Zinc-50 background, Stone-800 text, Teal-600 & Rose-600 accents) -->
+    <!-- Application Structure Plan: A single-page interactive digital portfolio dashboard designed to bridge Tan Yang's traditional environmental design background with his advanced AIGC capabilities. The structure flows from a strong personal value proposition (Hero) -> Quantitative proof of his efficiency (Data Dashboard) -> Filterable visual evidence of his work (Portfolio Gallery) -> Strategic career alignment (Target Industries). This non-linear, data-backed approach proves his "cost-reduction and efficiency-increase" (降本增效) mindset to potential employers in 4A, Pet, and E-commerce sectors better than a static PDF. -->
+    <!-- Visualization & Content Choices: 
+         1. Radar Chart (Chart.js): Maps out his core skills (Spatial, AI, IP, etc.) to show a balanced, full-stack capability. Goal: Inform.
+         2. Bar Chart (Chart.js): Compares Traditional vs. AIGC workflow time. Goal: Compare & Prove ROI.
+         3. Filterable Grid (HTML/JS): Organizes his diverse projects (AI, Spatial, Commercial) allowing HR to drill down based on their specific needs. Goal: Organize & Explore.
+         Library: Chart.js for canvas rendering. Vanilla JS for filtering. Confirming NO SVG or Mermaid used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #FAFAFA; /* Zinc 50 */
+            color: #27272A; /* Zinc 800 */
+        }
+
+        /* CRITICAL: Chart Container Styling for Responsive Boundaries */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            min-height: 250px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #0f766e; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0d9488; }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-teal-200 selection:text-teal-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-panel border-b border-zinc-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-black tracking-tighter text-teal-700">T<span class="text-zinc-800">.YANG</span></span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#hero" class="text-sm font-medium text-zinc-600 hover:text-teal-600 transition">首页轮廓</a>
+                    <a href="#analytics" class="text-sm font-medium text-zinc-600 hover:text-teal-600 transition">效能数据</a>
+                    <a href="#portfolio" class="text-sm font-medium text-zinc-600 hover:text-teal-600 transition">商业案例</a>
+                    <a href="#strategy" class="text-sm font-medium text-zinc-600 hover:text-teal-600 transition">求职战略</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
+        <div class="md:w-3/5 space-y-6">
+            <div class="inline-block px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-xs font-bold tracking-wider mb-4 border border-teal-200">
+                &#9889; 2025届毕业生 | 复合型视觉设计
+            </div>
+            <h1 class="text-5xl md:text-6xl font-black leading-tight">
+                空间逻辑赋能 <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-emerald-500">AIGC 自动化工作流</span>
+            </h1>
+            <p class="text-lg text-zinc-600 leading-relaxed max-w-2xl">
+                我是谭洋。我拥有环境设计专业背景，深耕 ComfyUI 与空间视觉的结合。我不仅能构建严谨的 3D 空间结构，更能利用 AI 技术实现像素级控图与动态视频生成，为企业带来 <b>70% 以上的降本增效</b>。我不只是绘图员，我是商业视觉体验的架构师。
+            </p>
+            <div class="flex gap-4 pt-4">
+                <a href="#portfolio" class="px-6 py-3 bg-zinc-900 text-white font-medium rounded-lg hover:bg-zinc-800 transition shadow-lg">
+                    探索商业案例 &#128640;
+                </a>
+                <a href="#analytics" class="px-6 py-3 bg-white text-zinc-900 border border-zinc-300 font-medium rounded-lg hover:bg-zinc-50 transition">
+                    查看效能数据 &#128202;
+                </a>
+            </div>
+        </div>
+        <div class="md:w-2/5 flex justify-center">
+            <!-- Simulated Tech/Design Graphic using pure CSS/HTML -->
+            <div class="relative w-72 h-72 bg-gradient-to-br from-zinc-100 to-zinc-200 rounded-3xl shadow-2xl border border-white flex items-center justify-center overflow-hidden transform rotate-3 hover:rotate-0 transition duration-500">
+                <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#0f766e 2px, transparent 2px); background-size: 20px 20px;"></div>
+                <div class="z-10 text-center">
+                    <div class="text-6xl mb-2">&#127912;</div>
+                    <div class="text-2xl font-black text-zinc-800">+</div>
+                    <div class="text-6xl mt-2">&#129302;</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Dashboard Section -->
+    <section id="analytics" class="py-20 bg-white border-y border-zinc-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-zinc-900 mb-4">效能与能力数据看板</h2>
+                <p class="text-zinc-600 max-w-3xl">
+                    【交互说明】本区块展示了我的核心能力模型与 AIGC 引入后的商业效能提升。将鼠标悬停在雷达图和柱状图的节点上，可以查看具体的数据指标。这证明了我不仅具备跨界能力，更能通过技术切实降低企业的方案时间成本。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Chart 1: Radar -->
+                <div class="bg-zinc-50 p-6 rounded-2xl border border-zinc-100 shadow-sm">
+                    <h3 class="text-lg font-bold text-center mb-6 text-zinc-800">全栈视觉架构能力矩阵</h3>
+                    <div class="chart-container">
+                        <canvas id="skillsRadar"></canvas>
+                    </div>
+                    <p class="text-sm text-center text-zinc-500 mt-4">融合传统空间逻辑与前沿数字资产运营</p>
+                </div>
+
+                <!-- Chart 2: Bar -->
+                <div class="bg-zinc-50 p-6 rounded-2xl border border-zinc-100 shadow-sm">
+                    <h3 class="text-lg font-bold text-center mb-6 text-zinc-800">方案视觉化周期对比 (降本增效)</h3>
+                    <div class="chart-container">
+                        <canvas id="efficiencyBar"></canvas>
+                    </div>
+                    <p class="text-sm text-center text-zinc-500 mt-4">传统 3D 渲染流程 VS 自动化 AIGC 工作流 (以单套商业空间为例)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Interactive Gallery -->
+    <section id="portfolio" class="py-20 bg-zinc-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-zinc-900 mb-4">商业案例与数字资产</h2>
+                <p class="text-zinc-600 max-w-2xl mx-auto">
+                    【交互说明】点击下方标签库筛选不同维度的项目。从精准可控的 AI 角色设计，到落地的线下实体快闪空间，每一件作品都体现了“技术服务于商业”的设计哲学。点击卡片可查看项目详述。
+                </p>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12" id="filter-controls">
+                <button class="filter-btn active px-5 py-2 rounded-full text-sm font-medium bg-teal-600 text-white shadow-md transition" data-filter="all">全部展示</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-zinc-600 hover:bg-zinc-100 border border-zinc-200 transition" data-filter="aigc">AIGC与数字影像</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-zinc-600 hover:bg-zinc-100 border border-zinc-200 transition" data-filter="space">商业空间与美陈</button>
+                <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-white text-zinc-600 hover:bg-zinc-100 border border-zinc-200 transition" data-filter="ip">IP孵化与视觉运营</button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                
+                <!-- Project 1 -->
+                <div class="project-card bg-white rounded-xl overflow-hidden border border-zinc-200" data-category="aigc ip">
+                    <div class="h-48 bg-zinc-800 flex items-center justify-center relative">
+                        <!-- Simulated Graphic -->
+                        <div class="text-5xl">&#129302;</div>
+                        <div class="absolute bottom-2 right-2 text-xs font-bold bg-rose-600 text-white px-2 py-1 rounded">ComfyUI 演演</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-teal-600 mb-2">AIGC 角色设计 & 动画</div>
+                        <h3 class="text-xl font-bold text-zinc-900 mb-2">暗夜使者机甲全案</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3">
+                            运用 ComfyUI 搭建工作流，实现机甲从线稿到粒子化特效的精准视觉控制。结合 Luma 转化为动态分镜，打破 AI 盲盒随机性，建立完整数字资产。
+                        </p>
+                        <button onclick="showModal('机甲设计', '利用 ControlNet 确保机甲在9个分镜中保持角色一致性，腿部粒子化烟雾特效完全由提示词与深度图联合引导生成。工作流极大降低了传统原画和 3D 动画的时间成本。', '&#129302;')" class="text-sm font-bold text-zinc-900 hover:text-teal-600 border-b border-zinc-900 hover:border-teal-600 transition">探索项目细节 &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card bg-white rounded-xl overflow-hidden border border-zinc-200" data-category="space">
+                    <div class="h-48 bg-amber-100 flex items-center justify-center relative">
+                        <div class="text-5xl">&#127978;</div>
+                        <div class="absolute bottom-2 right-2 text-xs font-bold bg-zinc-600 text-white px-2 py-1 rounded">落地项目</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-amber-600 mb-2">商业空间设计</div>
+                        <h3 class="text-xl font-bold text-zinc-900 mb-2">Vanwalk 潮牌店 / 宝可梦道馆</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3">
+                            线下实体商业空间全案参与。包含动线规划、CAD 施工图绘制、白模推敲及材质搭配。运用空间尺度逻辑解决品牌线下快闪与展陈需求。
+                        </p>
+                        <button onclick="showModal('商业空间落地', '结合环艺专业背景，确保虚拟创意能够转化为符合施工规范的图纸。在宝可梦道馆项目中，融入地域文化元素进行空间布局，现已可通过 AI 快速实现同类空间的百变风格渲染。', '&#127978;')" class="text-sm font-bold text-zinc-900 hover:text-amber-600 border-b border-zinc-900 hover:border-amber-600 transition">探索项目细节 &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card bg-white rounded-xl overflow-hidden border border-zinc-200" data-category="aigc">
+                    <div class="h-48 bg-rose-100 flex items-center justify-center relative">
+                        <div class="text-5xl">&#128293;</div>
+                        <div class="absolute bottom-2 right-2 text-xs font-bold bg-teal-600 text-white px-2 py-1 rounded">品牌 KV</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-rose-600 mb-2">商业海报视觉</div>
+                        <h3 class="text-xl font-bold text-zinc-900 mb-2">瞬时之火 (马年 KV)</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3">
+                            利用 AI 生成抽象能量流动的马匹形态，探讨数字废土中的生命力。从单张海报延展至电商包装、社媒宣发等全案物料。
+                        </p>
+                        <button onclick="showModal('瞬时之火 KV', '通过提示词工程与色彩理论指导，运用月光白作为视觉锚点，实现文字与主体的错位重叠。不仅提供视觉单图，更交付了一套完整的电商化数字延展资产。', '&#128293;')" class="text-sm font-bold text-zinc-900 hover:text-rose-600 border-b border-zinc-900 hover:border-rose-600 transition">探索项目细节 &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card bg-white rounded-xl overflow-hidden border border-zinc-200" data-category="ip aigc space">
+                    <div class="h-48 bg-emerald-100 flex items-center justify-center relative">
+                        <div class="text-5xl">&#128054;</div>
+                        <div class="absolute bottom-2 right-2 text-xs font-bold bg-zinc-800 text-white px-2 py-1 rounded">宠物经济</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-emerald-600 mb-2">IP 运营 & 场景融合</div>
+                        <h3 class="text-xl font-bold text-zinc-900 mb-2">春日郊游宠物 IP</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3">
+                            针对宠物行业实拍成本高的痛点，设计宠物 IP 并使用 AIGC 将其自然融合于各类室内/户外高端场景，形成高转化率社交媒体素材。
+                        </p>
+                        <button onclick="showModal('宠物生态视觉', '使用低饱和度渐变制造空气感。通过 3D 白模打底 + ComfyUI 渲染融合，替代传统宠物用品昂贵的影棚拍摄，完美契合当前宠物经济的降本需求。', '&#128054;')" class="text-sm font-bold text-zinc-900 hover:text-emerald-600 border-b border-zinc-900 hover:border-emerald-600 transition">探索项目细节 &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card bg-white rounded-xl overflow-hidden border border-zinc-200" data-category="space">
+                    <div class="h-48 bg-stone-200 flex items-center justify-center relative">
+                        <div class="text-5xl">&#127970;</div>
+                        <div class="absolute bottom-2 right-2 text-xs font-bold bg-amber-600 text-white px-2 py-1 rounded">室内设计</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs font-bold text-stone-600 mb-2">综合空间设计</div>
+                        <h3 class="text-xl font-bold text-zinc-900 mb-2">玛利亚别墅 / 办公工坊</h3>
+                        <p class="text-sm text-zinc-600 mb-4 line-clamp-3">
+                            体现扎实的空间理解力。涵盖场地勘测、平立面规划、动线分析与光影设定。为后期利用 AI 进行精确的空间结构控制打下坚实专业基础。
+                        </p>
+                        <button onclick="showModal('综合空间设计', '传统室内设计的严谨逻辑是驾驭 AI 的基石。在这些项目中积累的透视学、人体工程学与材质属性知识，让我在使用 ControlNet (MLSD/Depth) 时能比纯平面美工更精准地引导 AI 产出。', '&#127970;')" class="text-sm font-bold text-zinc-900 hover:text-stone-600 border-b border-zinc-900 hover:border-stone-600 transition">探索项目细节 &rarr;</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy / Target Roles Section -->
+    <section id="strategy" class="py-20 bg-white border-t border-zinc-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl font-bold text-zinc-900 mb-4">商业求职战略：精准匹配高增长赛道</h2>
+                <p class="text-zinc-600 max-w-2xl mx-auto">
+                    【交互说明】结合 2026 年市场环境与自身复合技能树（环艺+AI+IP），我已锚定以下高商业转化率行业作为核心服务方向。点击下方卡片，查看我能为该赛道带来的具体商业价值。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Target 1 -->
+                <div class="border-2 border-zinc-100 rounded-2xl p-6 hover:border-teal-500 transition cursor-pointer group" onclick="toggleStrategy('strat1')">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-teal-50 rounded-full flex items-center justify-center text-teal-600 text-xl font-black group-hover:bg-teal-600 group-hover:text-white transition">&#128188;</div>
+                        <h3 class="text-lg font-bold">外企与顶级 4A</h3>
+                    </div>
+                    <p class="text-sm text-zinc-600 mb-4 font-medium">目标岗位：AIGC 视觉表现专家</p>
+                    <div id="strat1" class="hidden text-sm text-zinc-500 bg-zinc-50 p-4 rounded-lg mt-4 border border-zinc-200">
+                        <strong class="text-zinc-800">核心痛点解决：</strong><br>
+                        解决 4A 公司对 AI "随机盲抽" 的痛点。利用空间透视底子结合 ControlNet 进行精细化控图。熟练使用 Luma/Runway 将静态品牌 KV 转化为极具冲击力的动态 Demo 提案，提升中标率。
+                    </div>
+                    <div class="mt-4 text-xs font-bold text-teal-600 uppercase tracking-wider group-hover:opacity-0 transition">点击查看商业价值</div>
+                </div>
+
+                <!-- Target 2 -->
+                <div class="border-2 border-zinc-100 rounded-2xl p-6 hover:border-rose-500 transition cursor-pointer group" onclick="toggleStrategy('strat2')">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-rose-50 rounded-full flex items-center justify-center text-rose-600 text-xl font-black group-hover:bg-rose-600 group-hover:text-white transition">&#128062;</div>
+                        <h3 class="text-lg font-bold">宠物经济行业</h3>
+                    </div>
+                    <p class="text-sm text-zinc-600 mb-4 font-medium">目标岗位：电商视觉 / 品牌企划</p>
+                    <div id="strat2" class="hidden text-sm text-zinc-500 bg-zinc-50 p-4 rounded-lg mt-4 border border-zinc-200">
+                        <strong class="text-zinc-800">核心痛点解决：</strong><br>
+                        宠物实拍不可控且成本极高。我能建立 3D 白模 + ComfyUI 融合工作流，将宠物用品无缝置入各类高颜值虚拟生活场景，生成海量社交媒体素材，直接替代昂贵的影棚搭景费。
+                    </div>
+                    <div class="mt-4 text-xs font-bold text-rose-600 uppercase tracking-wider group-hover:opacity-0 transition">点击查看商业价值</div>
+                </div>
+
+                <!-- Target 3 -->
+                <div class="border-2 border-zinc-100 rounded-2xl p-6 hover:border-amber-500 transition cursor-pointer group" onclick="toggleStrategy('strat3')">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center text-amber-600 text-xl font-black group-hover:bg-amber-600 group-hover:text-white transition">&#128642;</div>
+                        <h3 class="text-lg font-bold">跨境出海 / 新零售</h3>
+                    </div>
+                    <p class="text-sm text-zinc-600 mb-4 font-medium">目标岗位：资深 AIGC 设计 / 美陈</p>
+                    <div id="strat3" class="hidden text-sm text-zinc-500 bg-zinc-50 p-4 rounded-lg mt-4 border border-zinc-200">
+                        <strong class="text-zinc-800">核心痛点解决：</strong><br>
+                        应对跨境电商海量的多风格换景需求，搭建流水线级自动化产出模型。针对线下新零售（如名创优品、潮玩店），提供从 IP 角色延展到线下快闪店 3D 展陈的全栈视觉统筹。
+                    </div>
+                    <div class="mt-4 text-xs font-bold text-amber-600 uppercase tracking-wider group-hover:opacity-0 transition">点击查看商业价值</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / CTA -->
+    <footer class="bg-zinc-900 py-12 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl font-bold text-white mb-6">准备好为您的团队降本增效了吗？</h2>
+            <p class="text-zinc-400 mb-8 max-w-xl mx-auto">目前身处武汉，随时接受广州、杭州等地的全职挑战。期待与具有前瞻视野的团队共创价值。</p>
+            <div class="flex justify-center gap-6 text-zinc-300">
+                <div class="flex items-center gap-2 bg-zinc-800 px-4 py-2 rounded-lg border border-zinc-700">
+                    <span class="text-xl">&#128222;</span> 1937-130-7313
+                </div>
+                <div class="flex items-center gap-2 bg-zinc-800 px-4 py-2 rounded-lg border border-zinc-700">
+                    <span class="text-xl">&#128231;</span> 2509230770@qq.com
+                </div>
+            </div>
+            <p class="text-xs text-zinc-600 mt-12">© 2026 谭洋 (Tan Yang) Digital Portfolio. Created bridging Spatial Design & AIGC.</p>
+        </div>
+    </footer>
+
+    <!-- Project Detail Modal -->
+    <div id="projectModal" class="fixed inset-0 z-[100] bg-zinc-900/80 backdrop-blur-sm hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="bg-white max-w-2xl w-full mx-4 rounded-2xl shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300" id="modalContent">
+            <div class="p-6 md:p-8 relative">
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-zinc-900 text-2xl leading-none">&times;</button>
+                <div id="modalIcon" class="text-6xl mb-4 text-center"></div>
+                <h3 id="modalTitle" class="text-2xl font-black text-zinc-900 mb-4 text-center"></h3>
+                <div class="w-16 h-1 bg-teal-600 mx-auto mb-6"></div>
+                <p id="modalDesc" class="text-zinc-600 leading-relaxed bg-zinc-50 p-4 rounded-lg border border-zinc-100"></p>
+                <div class="mt-8 text-center">
+                    <button onclick="closeModal()" class="px-6 py-2 bg-zinc-900 text-white rounded-lg hover:bg-zinc-800 transition text-sm font-medium">关闭并继续浏览</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data State
+        const chartColors = {
+            teal: 'rgba(15, 118, 110, 0.7)',
+            tealBorder: 'rgb(15, 118, 110)',
+            rose: 'rgba(225, 29, 72, 0.7)',
+            roseBorder: 'rgb(225, 29, 72)',
+            zinc: 'rgba(39, 39, 42, 0.2)',
+            zincBorder: 'rgb(39, 39, 42)'
+        };
+
+        // Initialize Charts on DOM Load
+        document.addEventListener('DOMContentLoaded', () => {
+            initRadarChart();
+            initBarChart();
+            setupFilters();
+        });
+
+        // Radar Chart: Capability Matrix
+        function initRadarChart() {
+            const ctx = document.getElementById('skillsRadar').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['空间透视与建模', 'AI精准控图(ControlNet)', '自动化工作流(ComfyUI)', '动态视频与后期', 'IP设计与社媒运营', '商业与造价逻辑'],
+                    datasets: [{
+                        label: '谭洋当前能力值',
+                        data: [90, 85, 80, 75, 85, 70],
+                        backgroundColor: chartColors.teal,
+                        borderColor: chartColors.tealBorder,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: chartColors.tealBorder,
+                        pointHoverBackgroundColor: chartColors.tealBorder,
+                        pointHoverBorderColor: '#fff',
+                        borderWidth: 2,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(0, 0, 0, 0.05)' },
+                            grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                            pointLabels: {
+                                font: { family: "'Noto Sans SC', sans-serif", size: 11, weight: '500' },
+                                color: '#52525b'
+                            },
+                            ticks: { display: false, min: 0, max: 100 }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(24, 24, 27, 0.9)',
+                            padding: 12,
+                            titleFont: { size: 14, family: "'Noto Sans SC', sans-serif" },
+                            bodyFont: { size: 13, family: "'Noto Sans SC', sans-serif" }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Bar Chart: Efficiency Comparison
+        function initBarChart() {
+            const ctx = document.getElementById('efficiencyBar').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['模型建立', '灯光/材质测试', '渲染出图', '后期方案修改'],
+                    datasets: [
+                        {
+                            label: '传统工作流 (小时)',
+                            data: [8, 6, 12, 5],
+                            backgroundColor: chartColors.zinc,
+                            borderColor: chartColors.zincBorder,
+                            borderWidth: 1,
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'AIGC 工作流 (小时)',
+                            data: [4, 1, 0.5, 1],
+                            backgroundColor: chartColors.rose,
+                            borderColor: chartColors.roseBorder,
+                            borderWidth: 1,
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                            title: { display: true, text: '耗时 (Hours)', color: '#71717a' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#52525b', font: {family: "'Noto Sans SC', sans-serif"} }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8, font: {family: "'Noto Sans SC', sans-serif"} } },
+                        tooltip: {
+                            backgroundColor: 'rgba(24, 24, 27, 0.9)',
+                            padding: 12,
+                            titleFont: { family: "'Noto Sans SC', sans-serif" },
+                            bodyFont: { family: "'Noto Sans SC', sans-serif" }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Functional Navigation & Filtering
+        function setupFilters() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.project-card');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active styling
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-teal-600', 'text-white', 'shadow-md', 'active');
+                        b.classList.add('bg-white', 'text-zinc-600', 'border', 'border-zinc-200');
+                    });
+                    btn.classList.remove('bg-white', 'text-zinc-600', 'border', 'border-zinc-200');
+                    btn.classList.add('bg-teal-600', 'text-white', 'shadow-md', 'active');
+
+                    // Filter logic
+                    const filterValue = btn.getAttribute('data-filter');
+                    
+                    cards.forEach(card => {
+                        const categories = card.getAttribute('data-category').split(' ');
+                        if (filterValue === 'all' || categories.includes(filterValue)) {
+                            card.style.display = 'block';
+                            setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 50);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(10px)';
+                            setTimeout(() => { card.style.display = 'none'; }, 300);
+                        }
+                    });
+                });
+            });
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('projectModal');
+        const modalContent = document.getElementById('modalContent');
+        
+        function showModal(title, description, icon) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDesc').textContent = description;
+            document.getElementById('modalIcon').innerHTML = icon;
+            
+            modal.classList.remove('hidden');
+            // Trigger reflow
+            void modal.offsetWidth;
+            modal.classList.remove('opacity-0');
+            modalContent.classList.remove('scale-95');
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close modal on outside click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Strategy Toggle Logic
+        function toggleStrategy(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('hidden')) {
+                // Hide others
+                ['strat1', 'strat2', 'strat3'].forEach(s => {
+                    if (s !== id) document.getElementById(s).classList.add('hidden');
+                });
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
